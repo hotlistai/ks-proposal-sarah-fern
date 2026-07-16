@@ -9,6 +9,7 @@ const config = {
   coupleName: "Sarah & Fern",
   eventDate: "October 16, 2027",
   venue: "Clark Gardens",
+  location: "",
   totalInvestment: "$5,450",
   deposit: "A 50% deposit secures the date",
   balanceDue: "The remaining balance is due 30 days prior to the event",
@@ -19,12 +20,12 @@ const PREVIEW_VIDEO = "https://blog.hotlistdigital.com/wp-content/uploads/2026/0
 const PREVIEW_VIDEO_POSTER = "/videos/sarah-fern-only-girl-in-world-poster.jpg";
 const MIDDLE_VIDEO = "https://blog.hotlistdigital.com/wp-content/uploads/2026/07/NewestWeddingVideo.mov";
 const MIDDLE_VIDEO_POSTER = "/videos/sarah-fern-newest-wedding-poster.jpg";
-const SETUP_IMAGE = "/sarah-fern-wedding-setup.png";
+const PRODUCTION_IMAGE = "/sarah-fern-wedding-setup.png";
 
 const detailCards = [
   { label: "Date", value: config.eventDate },
-  { label: "Venue", value: config.venue },
   { label: "Ceremony", value: "Wireless ceremony sound + technician" },
+  { label: "Venue", value: config.venue },
   { label: "Reception", value: "DJ-led reception with live saxophone" },
 ];
 
@@ -39,7 +40,7 @@ const ceremonyItems = [
 ];
 
 const dinnerItems = [
-  "DJ-led music selection with live saxophone woven throughout dinner",
+  "DJ-led music selection with live saxophone accents to support conversation and flow",
   "Emcee coverage for introductions, announcements, and key moments",
   "Seamless handling of toasts using wireless microphones",
   "Select live accents to complement important moments throughout the evening",
@@ -130,7 +131,7 @@ function Header() {
             className="mb-4 text-[10px] font-semibold uppercase"
             style={{ letterSpacing: "4.5px", color: "rgba(255,255,255,0.4)" }}
           >
-            Destination Wedding Proposal
+            Wedding Proposal
           </p>
           <h1
             className="text-balance font-extrabold"
@@ -141,7 +142,7 @@ function Header() {
               color: "#ffffff",
             }}
           >
-            The Knox Signature Destination Experience
+            The Knox Signature Wedding Experience
           </h1>
           <p
             className="mt-4 text-[11px] font-semibold uppercase"
@@ -213,7 +214,7 @@ function EventSnapshot() {
   );
 }
 
-function BuildSection() {
+function CeremonySection() {
   return (
     <section
       className="mx-auto max-w-[1040px] px-9 py-[72px] md:px-[72px]"
@@ -268,28 +269,6 @@ function MiddleVideoSection() {
   );
 }
 
-function SetupImageSection() {
-  return (
-    <section
-      className="mx-auto max-w-[1040px] px-9 py-[72px] md:px-[72px]"
-      style={{ borderTop: "1px solid rgba(255,255,255,0.04)" }}
-    >
-      <FadeIn>
-        <SectionLabel>Production Reference</SectionLabel>
-        <div className="relative aspect-[3/2] w-full overflow-hidden" style={{ border: "1px solid rgba(255,255,255,0.06)" }}>
-          <Image
-            src={SETUP_IMAGE}
-            alt="Knox Signature wedding production setup"
-            fill
-            sizes="(max-width: 1040px) calc(100vw - 72px), 896px"
-            className="object-cover"
-          />
-        </div>
-      </FadeIn>
-    </section>
-  );
-}
-
 function ReceptionSection() {
   return (
     <section
@@ -312,12 +291,6 @@ function ReceptionSection() {
       </FadeIn>
 
       <FadeIn delay={175}>
-        <p className="mt-8 max-w-[64ch] font-light" style={{ color: "rgba(255,255,255,0.72)", lineHeight: 1.75 }}>
-          As the evening unfolds, the experience transitions into a DJ-led reception with live saxophone integration.
-        </p>
-      </FadeIn>
-
-      <FadeIn delay={225}>
         <div className="mt-12 grid gap-8 lg:grid-cols-2">
           <div
             className="h-full px-7 py-7"
@@ -343,6 +316,15 @@ function ReceptionSection() {
           </div>
         </div>
       </FadeIn>
+
+      <FadeIn delay={250}>
+        <div className="mt-12">
+          <p className="max-w-[64ch] font-light" style={{ color: "rgba(255,255,255,0.72)", lineHeight: 1.75 }}>
+            As the evening unfolds, the experience transitions into a reception atmosphere with DJ-led music and live
+            saxophone integration.
+          </p>
+        </div>
+      </FadeIn>
     </section>
   );
 }
@@ -355,28 +337,30 @@ function ProductionSection() {
     >
       <FadeIn>
         <SectionLabel>Production & Design</SectionLabel>
-        <p className="max-w-[66ch] font-light" style={{ color: "rgba(255,255,255,0.72)", lineHeight: 1.75 }}>
-          Our production approach is intentionally streamlined while maintaining the same Knox Signature experience.
-        </p>
+        <ul className="my-0 max-w-[64ch] list-none p-0">
+          {productionItems.map((item) => (
+            <StyledListItem key={item}>{item}</StyledListItem>
+          ))}
+        </ul>
       </FadeIn>
 
       <FadeIn delay={125}>
-        <div className="mt-10">
-          <p className="mb-5 font-light" style={{ color: "rgba(255,255,255,0.72)", lineHeight: 1.75 }}>
-            This includes:
-          </p>
-          <ul className="my-0 max-w-[64ch] list-none p-0">
-            {productionItems.map((item) => (
-              <StyledListItem key={item}>{item}</StyledListItem>
-            ))}
-          </ul>
-        </div>
-      </FadeIn>
-
-      <FadeIn delay={225}>
         <p className="mt-10 max-w-[66ch] font-light" style={{ color: "rgba(255,255,255,0.58)", lineHeight: 1.75 }}>
           Everything is designed to look as polished as it sounds and to complement the venue throughout the evening.
         </p>
+      </FadeIn>
+
+      <FadeIn delay={225}>
+        <div className="mt-14">
+          <Image
+            src={PRODUCTION_IMAGE}
+            alt="Knox Signature wedding setup with white DJ command center and architectural lighting"
+            width={1536}
+            height={1024}
+            className="block h-auto w-full"
+            style={{ border: "1px solid rgba(255,255,255,0.06)", opacity: 0.96 }}
+          />
+        </div>
       </FadeIn>
     </section>
   );
@@ -399,9 +383,29 @@ function PlanningSection() {
 
       <FadeIn delay={125}>
         <CalloutBox>
-          These planning pieces help ensure the experience feels smooth, intentional, and fully aligned with the flow of
-          the day.
+          These planning pieces help ensure the experience feels smooth, intentional, and fully aligned with the flow
+          of the day.
         </CalloutBox>
+      </FadeIn>
+    </section>
+  );
+}
+
+function TimingSection() {
+  return (
+    <section
+      className="mx-auto max-w-[1040px] px-9 py-[72px] md:px-[72px]"
+      style={{ borderTop: "1px solid rgba(255,255,255,0.04)" }}
+    >
+      <FadeIn>
+        <SectionLabel>Timing</SectionLabel>
+        <p className="max-w-[64ch] font-light" style={{ color: "rgba(255,255,255,0.72)", lineHeight: 1.75 }}>
+          Coverage includes ceremony and full night reception coverage.
+        </p>
+        <p className="mt-5 max-w-[64ch] font-light" style={{ color: "rgba(255,255,255,0.58)", lineHeight: 1.75 }}>
+          This structure allows the experience to move seamlessly from one part of the day to the next with
+          intention and continuity.
+        </p>
       </FadeIn>
     </section>
   );
@@ -443,26 +447,6 @@ function CocktailHourSection() {
   );
 }
 
-function TimingSection() {
-  return (
-    <section
-      className="mx-auto max-w-[1040px] px-9 py-[72px] md:px-[72px]"
-      style={{ borderTop: "1px solid rgba(255,255,255,0.04)" }}
-    >
-      <FadeIn>
-        <SectionLabel>Timing</SectionLabel>
-        <p className="max-w-[64ch] font-light" style={{ color: "rgba(255,255,255,0.72)", lineHeight: 1.75 }}>
-          Coverage includes ceremony and full night reception coverage.
-        </p>
-        <p className="mt-5 max-w-[64ch] font-light" style={{ color: "rgba(255,255,255,0.58)", lineHeight: 1.75 }}>
-          This structure allows the experience to move seamlessly from one part of the day to the next with
-          intention and continuity.
-        </p>
-      </FadeIn>
-    </section>
-  );
-}
-
 function TotalInvestmentSection() {
   return (
     <section
@@ -485,49 +469,25 @@ function TotalInvestmentSection() {
         </h2>
       </FadeIn>
 
-      <div className="mt-10 grid gap-8 lg:grid-cols-[1.35fr_0.85fr]">
+      <div className="mt-10">
         <FadeIn delay={175}>
           <div
-            className="flex h-full min-h-[320px] flex-col px-8 py-8"
-            style={{ background: "rgba(255,255,255,0.02)", border: "1px solid rgba(255,255,255,0.06)" }}
-          >
-            <div>
-              <p
-                className="text-[11px] font-semibold uppercase"
-                style={{ letterSpacing: "0.28em", color: "rgba(255,255,255,0.35)" }}
-              >
-                Estimated Investment
-              </p>
-              <p
-                className="mt-5 m-0 font-semibold"
-                style={{ fontSize: "clamp(42px, 6vw, 72px)", letterSpacing: "-0.04em", lineHeight: 1, color: "#ffffff" }}
-              >
-                {config.totalInvestment}
-              </p>
-            </div>
-            <p
-              className="mt-auto pt-10 text-[14px] font-light italic"
-              style={{ color: "rgba(255,255,255,0.48)", lineHeight: 1.65 }}
-            >
-              This preliminary estimate is based on current travel and production assumptions. Final investment will be
-              confirmed after we receive venue information and local production quotes. If existing venue equipment can
-              be utilized, those savings will be reflected in your final proposal.
-            </p>
-          </div>
-        </FadeIn>
-
-        <FadeIn delay={250}>
-          <div
-            className="h-full px-8 py-8"
+            className="flex h-full min-h-[420px] flex-col px-8 py-8"
             style={{ background: "rgba(255,255,255,0.02)", border: "1px solid rgba(255,255,255,0.06)" }}
           >
             <p
               className="text-[11px] font-semibold uppercase"
               style={{ letterSpacing: "0.28em", color: "rgba(255,255,255,0.35)" }}
             >
-              Terms
+              Estimated Investment
             </p>
-            <dl className="mt-6 flex flex-col gap-5">
+            <p
+              className="mt-5 m-0 font-semibold"
+              style={{ fontSize: "clamp(48px, 7vw, 84px)", letterSpacing: "-0.04em", lineHeight: 1, color: "#ffffff" }}
+            >
+              {config.totalInvestment}
+            </p>
+            <dl className="mt-10 flex flex-col gap-5 border-t border-white/10 pt-8">
               <div>
                 <dt
                   className="text-[13px] font-medium uppercase"
@@ -551,15 +511,17 @@ function TotalInvestmentSection() {
                 </dd>
               </div>
             </dl>
+            <p
+              className="mt-auto pt-10 text-[14px] font-light italic"
+              style={{ color: "rgba(255,255,255,0.48)", lineHeight: 1.65 }}
+            >
+              This preliminary estimate is based on current travel and production assumptions. Final investment will be
+              confirmed after we receive venue information and local production quotes. If existing venue equipment can
+              be utilized, those savings will be reflected in your final proposal.
+            </p>
           </div>
         </FadeIn>
       </div>
-
-      <FadeIn delay={325}>
-        <p className="mt-10 max-w-[66ch] font-light" style={{ color: "rgba(255,255,255,0.72)", lineHeight: 1.75 }}>
-          We approach every wedding with the same goal: to create an atmosphere your guests remember long after the night ends.
-        </p>
-      </FadeIn>
     </section>
   );
 }
@@ -611,9 +573,8 @@ export function SarahFernProposalPage() {
     <>
       <Header />
       <EventSnapshot />
-      <BuildSection />
+      <CeremonySection />
       <MiddleVideoSection />
-      <SetupImageSection />
       <ReceptionSection />
       <ProductionSection />
       <PlanningSection />
