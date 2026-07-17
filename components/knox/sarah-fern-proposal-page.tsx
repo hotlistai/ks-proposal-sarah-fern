@@ -469,25 +469,39 @@ function TotalInvestmentSection() {
         </h2>
       </FadeIn>
 
-      <div className="mt-10">
+      <div className="mt-10 grid gap-8 lg:grid-cols-[1.35fr_0.85fr]">
         <FadeIn delay={175}>
           <div
-            className="flex h-full min-h-[420px] flex-col px-8 py-8"
+            className="flex h-full min-h-[320px] flex-col px-8 py-8"
             style={{ background: "rgba(255,255,255,0.02)", border: "1px solid rgba(255,255,255,0.06)" }}
           >
             <p
               className="text-[11px] font-semibold uppercase"
               style={{ letterSpacing: "0.28em", color: "rgba(255,255,255,0.35)" }}
             >
-              Estimated Investment
+              Total Investment
             </p>
             <p
               className="mt-5 m-0 font-semibold"
-              style={{ fontSize: "clamp(48px, 7vw, 84px)", letterSpacing: "-0.04em", lineHeight: 1, color: "#ffffff" }}
+              style={{ fontSize: "clamp(54px, 7vw, 88px)", letterSpacing: "-0.04em", lineHeight: 1, color: "#ffffff" }}
             >
               {config.totalInvestment}
             </p>
-            <dl className="mt-10 flex flex-col gap-5 border-t border-white/10 pt-8">
+          </div>
+        </FadeIn>
+
+        <FadeIn delay={250}>
+          <div
+            className="h-full min-h-[320px] px-8 py-8"
+            style={{ background: "rgba(255,255,255,0.02)", border: "1px solid rgba(255,255,255,0.06)" }}
+          >
+            <p
+              className="text-[11px] font-semibold uppercase"
+              style={{ letterSpacing: "0.28em", color: "rgba(255,255,255,0.35)" }}
+            >
+              Terms
+            </p>
+            <dl className="mt-6 flex flex-col gap-5">
               <div>
                 <dt
                   className="text-[13px] font-medium uppercase"
@@ -511,14 +525,6 @@ function TotalInvestmentSection() {
                 </dd>
               </div>
             </dl>
-            <p
-              className="mt-auto pt-10 text-[14px] font-light italic"
-              style={{ color: "rgba(255,255,255,0.48)", lineHeight: 1.65 }}
-            >
-              This preliminary estimate is based on current travel and production assumptions. Final investment will be
-              confirmed after we receive venue information and local production quotes. If existing venue equipment can
-              be utilized, those savings will be reflected in your final proposal.
-            </p>
           </div>
         </FadeIn>
       </div>
